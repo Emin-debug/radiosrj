@@ -297,38 +297,18 @@
             
         </div>
 
-        <div id="nowPlaying" class="now-playing" style="display: none;">
+        <div id="nowPlaying" class="now-playing" style="display: block;">
             <h3>Agora tocando:</h3>
-            <p id="playingName">Radio Livre AM</p>
+            <p id="playingName">FM o Dia</p>
         </div>
 
         <div id="radiosGrid" class="radios-grid">
                 <div class="radio-card">
-                    <div class="radio-icon">📻</div>
-                    <div class="radio-name">Radio Mania</div>
-                    <div class="radio-url">https://stream-290.surfernetwork.com/cic1u0lbdo2uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJjaWMxdTBsYmRvMnV2IiwiaG9zdCI6InN0cmVhbS0yOTAuc3VyZmVybmV0d29yay5jb20iLCJydHRsIjo1LCJqdGkiOiItSC0xRDBYQlF1Q3FvYUE3c01fOFJBIiwiaWF0IjoxNzg3MDEyMjYwLCJleHAiOjE3ODcwMTIzMjB9.FA9QpBmGVHKQ-Icg9o5BdhedCKGzGRT-JPQncv29Tl0</div>
-                    <div class="button-group">
-                        <button class="btn btn-play" id="btn-0" onclick="toggleRadio(0, 'Radio Mania', 'https://stream-290.surfernetwork.com/cic1u0lbdo2uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJjaWMxdTBsYmRvMnV2IiwiaG9zdCI6InN0cmVhbS0yOTAuc3VyZmVybmV0d29yay5jb20iLCJydHRsIjo1LCJqdGkiOiItSC0xRDBYQlF1Q3FvYUE3c01fOFJBIiwiaWF0IjoxNzg3MDEyMjYwLCJleHAiOjE3ODcwMTIzMjB9.FA9QpBmGVHKQ-Icg9o5BdhedCKGzGRT-JPQncv29Tl0')">▶️ Ouvir</button>
-                        
-                    </div>
-                </div>
-            
-                <div class="radio-card">
-                    <div class="radio-icon">📻</div>
-                    <div class="radio-name">FM 107 - Três Rios</div>
-                    <div class="radio-url">https://5ffab78b24f94.streamlock.net/radio107/radio107/chunklist_w563189949.m3u8</div>
-                    <div class="button-group">
-                        <button class="btn btn-play" id="btn-1" onclick="toggleRadio(1, 'FM 107 - Três Rios', 'https://5ffab78b24f94.streamlock.net/radio107/radio107/chunklist_w563189949.m3u8')">▶️ Ouvir</button>
-                        
-                    </div>
-                </div>
-            
-                <div class="radio-card">
                     <img src="https://img.radios.com.br/radio/lg/radio116_1597749797.png" alt="Radio Cidade">
                     <div class="radio-name">Radio Cidade</div>
-                    <div class="radio-url">https://servidor.centralstream.com.br/listen/cidadefm/stream</div>
+                    
                     <div class="button-group">
-                        <button class="btn btn-play" id="btn-2" onclick="toggleRadio(2, 'Radio Cidade', 'https://servidor.centralstream.com.br/listen/cidadefm/stream')">▶️ Ouvir</button>
+                        <button class="btn btn-play" id="btn-0" onclick="toggleRadio(0, 'Radio Cidade', 'https://servidor.centralstream.com.br/listen/cidadefm/stream')">▶️ Ouvir</button>
                         
                     </div>
                 </div>
@@ -336,9 +316,9 @@
                 <div class="radio-card">
                     <img src="https://img.radios.com.br/radio/lg/radio13213_1705409045.jpeg" alt="FM o Dia">
                     <div class="radio-name">FM o Dia</div>
-                    <div class="radio-url">https://streaming.livespanel.com:8016/fmodia</div>
+                    
                     <div class="button-group">
-                        <button class="btn btn-play" id="btn-3" onclick="toggleRadio(3, 'FM o Dia', 'https://streaming.livespanel.com:8016/fmodia')">▶️ Ouvir</button>
+                        <button class="btn btn-play playing" id="btn-1" onclick="toggleRadio(1, 'FM o Dia', 'https://streaming.livespanel.com:8016/fmodia')">⏸️ Pausar</button>
                         
                     </div>
                 </div>
@@ -346,9 +326,9 @@
                 <div class="radio-card">
                     <img src="https://img.radios.com.br/radio/lg/radio14223_1743774985.jpeg" alt="Radio Paradiso">
                     <div class="radio-name">Radio Paradiso</div>
-                    <div class="radio-url">https://27583.live.streamtheworld.com/NOVABRASIL_RIOAAC.aac?dist=RadiosNet</div>
+                    
                     <div class="button-group">
-                        <button class="btn btn-play" id="btn-4" onclick="toggleRadio(4, 'Radio Paradiso', 'https://27583.live.streamtheworld.com/NOVABRASIL_RIOAAC.aac?dist=RadiosNet')">▶️ Ouvir</button>
+                        <button class="btn btn-play" id="btn-2" onclick="toggleRadio(2, 'Radio Paradiso', 'https://27583.live.streamtheworld.com/NOVABRASIL_RIOAAC.aac?dist=RadiosNet')">▶️ Ouvir</button>
                         
                     </div>
                 </div>
@@ -356,9 +336,9 @@
                 <div class="radio-card">
                     <img src="https://img.radios.com.br/radio/lg/radio181824_1622036003.png" alt="Radio Positividade FM">
                     <div class="radio-name">Radio Positividade FM</div>
-                    <div class="radio-url">https://playerservices.streamtheworld.com/api/livestream-redirect/POSITIVIDADE_FMAAC.aac?dist=radios.com.br</div>
+                    
                     <div class="button-group">
-                        <button class="btn btn-play" id="btn-5" onclick="toggleRadio(5, 'Radio Positividade FM', 'https://playerservices.streamtheworld.com/api/livestream-redirect/POSITIVIDADE_FMAAC.aac?dist=radios.com.br')">▶️ Ouvir</button>
+                        <button class="btn btn-play" id="btn-3" onclick="toggleRadio(3, 'Radio Positividade FM', 'https://playerservices.streamtheworld.com/api/livestream-redirect/POSITIVIDADE_FMAAC.aac?dist=radios.com.br')">▶️ Ouvir</button>
                         
                     </div>
                 </div>
@@ -366,19 +346,69 @@
                 <div class="radio-card">
                     <img src="https://img.radios.com.br/radio/lg/radio23019_1694538293.jpg" alt="Kiss FM">
                     <div class="radio-name">Kiss FM</div>
-                    <div class="radio-url">https://cloud1.cdnseguro.com:9758/stream</div>
+                    
                     <div class="button-group">
-                        <button class="btn btn-play" id="btn-6" onclick="toggleRadio(6, 'Kiss FM', 'https://cloud1.cdnseguro.com:9758/stream')">▶️ Ouvir</button>
+                        <button class="btn btn-play" id="btn-4" onclick="toggleRadio(4, 'Kiss FM', 'https://cloud1.cdnseguro.com:9758/stream')">▶️ Ouvir</button>
                         
                     </div>
                 </div>
             
                 <div class="radio-card">
                     <img src="https://img.radios.com.br/radio/lg/radio23015_1773661499.jpg" alt="Radio Livre AM">
-                    <div class="radio-name">Radio Livre</div>
-                    <div class="radio-url">https://cast2.midiazdx.com.br:7076/stream</div>
+                    <div class="radio-name">Radio Livre AM</div>
+                    
                     <div class="button-group">
-                        <button class="btn btn-play" id="btn-7" onclick="toggleRadio(7, 'Radio Livre AM', 'https://cast2.midiazdx.com.br:7076/stream')">▶️ Ouvir</button>
+                        <button class="btn btn-play" id="btn-5" onclick="toggleRadio(5, 'Radio Livre AM', 'https://cast2.midiazdx.com.br:7076/stream')">▶️ Ouvir</button>
+                        
+                    </div>
+                </div>
+            
+                <div class="radio-card">
+                    <img src="https://img.radios.com.br/radio/lg/radio27570_1557407719.jpg" alt="Radio Mania">
+                    <div class="radio-name">Radio Mania</div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-6" onclick="toggleRadio(6, 'Radio Mania', 'https://stream-290.surfernetwork.com/cic1u0lbdo2uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJjaWMxdTBsYmRvMnV2IiwiaG9zdCI6InN0cmVhbS0yOTAuc3VyZmVybmV0d29yay5jb20iLCJydHRsIjo1LCJqdGkiOiI1N2J3aTM3WVR4YTVvSTFFcXJCUVV3IiwiaWF0IjoxNzg3MDIzMjY2LCJleHAiOjE3ODcwMjMzMjZ9.juMb9L7Esu55wkGQW_y0juVOQ5oXMUfa0i6XcaiheVQ')">▶️ Ouvir</button>
+                        
+                    </div>
+                </div>
+            
+                <div class="radio-card">
+                    <img src="https://img.radios.com.br/radio/lg/radio17133_1708345667.png" alt="107.3 FM - Três Rios">
+                    <div class="radio-name">107.3 FM - Três Rios</div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-7" onclick="toggleRadio(7, '107.3 FM - Três Rios', 'https://cast2.hoost.com.br:8078/stream')">▶️ Ouvir</button>
+                        
+                    </div>
+                </div>
+            
+                <div class="radio-card">
+                    <img src="https://img.radios.com.br/radio/lg/radio13654_1668607474.jpg" alt="JB FM">
+                    <div class="radio-name">JB FM</div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-8" onclick="toggleRadio(8, 'JB FM', 'https://playerservices.streamtheworld.com/api/livestream-redirect/JBFMAAC.aac?dist=RadiosNet')">▶️ Ouvir</button>
+                        
+                    </div>
+                </div>
+            
+                <div class="radio-card">
+                    <img src="https://img.radios.com.br/radio/lg/radio13958_1536148361.jpeg" alt="Rádio Mix 102.1 FM">
+                    <div class="radio-name">Rádio Mix 102.1 FM</div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-9" onclick="toggleRadio(9, 'Rádio Mix 102.1 FM', 'https://playerservices.streamtheworld.com/api/livestream-redirect/MIXRIOAAC_SC.aac?dist=radioscombr')">▶️ Ouvir</button>
+                        
+                    </div>
+                </div>
+            
+                <div class="radio-card">
+                    <img src="https://img.radios.com.br/radio/lg/radio27570_1557407719.jpg" alt="Radio Mania">
+                    <div class="radio-name">Radio Mania</div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-10" onclick="toggleRadio(10, 'Radio Mania', 'https://stream.zeno.fm/cic1u0lbdo2uv')">▶️ Ouvir</button>
                         
                     </div>
                 </div>
@@ -387,7 +417,7 @@
         
     </div>
 
-    <audio id="audioPlayer" src="https://cast2.midiazdx.com.br:7076/stream"></audio>
+    <audio id="audioPlayer" src="https://streaming.livespanel.com:8016/fmodia"></audio>
 
     <script>
         const emojis = ['🎙️', '📻', '🎵', '🎶', '🎼', '♪', '♫', '🔊', '🎧', '🎸', '🎹', '🎤', '🎺', '🎷', '🥁'];
@@ -523,12 +553,6 @@
             });
         });
     </script>
-
-
-
-
-
-
 
 
 </body></html>
