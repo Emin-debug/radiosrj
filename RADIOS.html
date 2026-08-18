@@ -1,0 +1,532 @@
+<html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Rádios</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .radios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .radio-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .radio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .radio-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            color: white;
+        }
+
+        .radio-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .radio-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .radio-url {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 15px;
+            text-align: center;
+            word-break: break-all;
+            max-height: 40px;
+            overflow: hidden;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-play {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-play:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-play.playing {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-edit {
+            background: #f0f0f0;
+            color: #666;
+            font-size: 0.9em;
+            padding: 10px;
+        }
+
+        .btn-edit:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-delete {
+            background: #ff6b6b;
+            color: white;
+            font-size: 0.9em;
+            padding: 10px;
+        }
+
+        .btn-delete:hover {
+            background: #ff5252;
+        }
+
+        .add-radio-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .add-radio-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .icon-preview {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .icon-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            font-size: 1.8em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .icon-btn:hover {
+            border-color: #667eea;
+            transform: scale(1.1);
+        }
+
+        .icon-btn.selected {
+            border-color: #667eea;
+            background: #f0f0ff;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-add:hover {
+            transform: scale(1.02);
+        }
+
+        .empty-message {
+            text-align: center;
+            color: white;
+            font-size: 1.2em;
+            padding: 40px;
+        }
+
+        audio {
+            display: none;
+        }
+
+        .now-playing {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .now-playing h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .now-playing p {
+            color: #666;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .radios-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .add-radio-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Minhas Rádios</h1>
+            
+        </div>
+
+        <div id="nowPlaying" class="now-playing" style="display: block;">
+            <h3>Agora tocando:</h3>
+            <p id="playingName">Radio Livre AM</p>
+        </div>
+
+        <div id="radiosGrid" class="radios-grid">
+                <div class="radio-card">
+                    <div class="radio-icon">📻</div>
+                    <div class="radio-name">Radio Mania</div>
+                    <div class="radio-url">https://stream-290.surfernetwork.com/cic1u0lbdo2uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJjaWMxdTBsYmRvMnV2IiwiaG9zdCI6InN0cmVhbS0yOTAuc3VyZmVybmV0d29yay5jb20iLCJydHRsIjo1LCJqdGkiOiItSC0xRDBYQlF1Q3FvYUE3c01fOFJBIiwiaWF0IjoxNzg3MDEyMjYwLCJleHAiOjE3ODcwMTIzMjB9.FA9QpBmGVHKQ-Icg9o5BdhedCKGzGRT-JPQncv29Tl0</div>
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-0" onclick="toggleRadio(0, 'Radio Mania', 'https://stream-290.surfernetwork.com/cic1u0lbdo2uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJjaWMxdTBsYmRvMnV2IiwiaG9zdCI6InN0cmVhbS0yOTAuc3VyZmVybmV0d29yay5jb20iLCJydHRsIjo1LCJqdGkiOiItSC0xRDBYQlF1Q3FvYUE3c01fOFJBIiwiaWF0IjoxNzg3MDEyMjYwLCJleHAiOjE3ODcwMTIzMjB9.FA9QpBmGVHKQ-Icg9o5BdhedCKGzGRT-JPQncv29Tl0')">▶️ Ouvir</button>
+                        <button class="btn btn-delete" onclick="deletarRadio(0)">🗑️</button>
+                    </div>
+                </div>
+            
+                <div class="radio-card">
+                    <div class="radio-icon">📻</div>
+                    <div class="radio-name">FM 107 - Três Rios</div>
+                    <div class="radio-url">https://5ffab78b24f94.streamlock.net/radio107/radio107/chunklist_w563189949.m3u8</div>
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-1" onclick="toggleRadio(1, 'FM 107 - Três Rios', 'https://5ffab78b24f94.streamlock.net/radio107/radio107/chunklist_w563189949.m3u8')">▶️ Ouvir</button>
+                        <button class="btn btn-delete" onclick="deletarRadio(1)">🗑️</button>
+                    </div>
+                </div>
+            
+                <div class="radio-card">
+                    <img src="https://img.radios.com.br/radio/lg/radio116_1597749797.png" alt="Radio Cidade">
+                    <div class="radio-name">Radio Cidade</div>
+                    <div class="radio-url">https://servidor.centralstream.com.br/listen/cidadefm/stream</div>
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-2" onclick="toggleRadio(2, 'Radio Cidade', 'https://servidor.centralstream.com.br/listen/cidadefm/stream')">▶️ Ouvir</button>
+                        <button class="btn btn-delete" onclick="deletarRadio(2)">🗑️</button>
+                    </div>
+                </div>
+            
+                <div class="radio-card">
+                    <img src="https://img.radios.com.br/radio/lg/radio13213_1705409045.jpeg" alt="FM o Dia">
+                    <div class="radio-name">FM o Dia</div>
+                    <div class="radio-url">https://streaming.livespanel.com:8016/fmodia</div>
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-3" onclick="toggleRadio(3, 'FM o Dia', 'https://streaming.livespanel.com:8016/fmodia')">▶️ Ouvir</button>
+                        <button class="btn btn-delete" onclick="deletarRadio(3)">🗑️</button>
+                    </div>
+                </div>
+            
+                <div class="radio-card">
+                    <img src="https://img.radios.com.br/radio/lg/radio14223_1743774985.jpeg" alt="Radio Paradiso">
+                    <div class="radio-name">Radio Paradiso</div>
+                    <div class="radio-url">https://27583.live.streamtheworld.com/NOVABRASIL_RIOAAC.aac?dist=RadiosNet</div>
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-4" onclick="toggleRadio(4, 'Radio Paradiso', 'https://27583.live.streamtheworld.com/NOVABRASIL_RIOAAC.aac?dist=RadiosNet')">▶️ Ouvir</button>
+                        <button class="btn btn-delete" onclick="deletarRadio(4)">🗑️</button>
+                    </div>
+                </div>
+            
+                <div class="radio-card">
+                    <img src="https://img.radios.com.br/radio/lg/radio181824_1622036003.png" alt="Radio Positividade FM">
+                    <div class="radio-name">Radio Positividade FM</div>
+                    <div class="radio-url">https://playerservices.streamtheworld.com/api/livestream-redirect/POSITIVIDADE_FMAAC.aac?dist=radios.com.br</div>
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-5" onclick="toggleRadio(5, 'Radio Positividade FM', 'https://playerservices.streamtheworld.com/api/livestream-redirect/POSITIVIDADE_FMAAC.aac?dist=radios.com.br')">▶️ Ouvir</button>
+                        <button class="btn btn-delete" onclick="deletarRadio(5)">🗑️</button>
+                    </div>
+                </div>
+            
+                <div class="radio-card">
+                    <img src="https://img.radios.com.br/radio/lg/radio23019_1694538293.jpg" alt="Kiss FM">
+                    <div class="radio-name">Kiss FM</div>
+                    <div class="radio-url">https://cloud1.cdnseguro.com:9758/stream</div>
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-6" onclick="toggleRadio(6, 'Kiss FM', 'https://cloud1.cdnseguro.com:9758/stream')">▶️ Ouvir</button>
+                        <button class="btn btn-delete" onclick="deletarRadio(6)">🗑️</button>
+                    </div>
+                </div>
+            
+                <div class="radio-card">
+                    <img src="https://img.radios.com.br/radio/lg/radio23015_1773661499.jpg" alt="Radio Livre AM">
+                    <div class="radio-name">Radio Livre</div>
+                    <div class="radio-url">https://cast2.midiazdx.com.br:7076/stream</div>
+                    <div class="button-group">
+                        <button class="btn btn-play playing" id="btn-7" onclick="toggleRadio(7, 'Radio Livre AM', 'https://cast2.midiazdx.com.br:7076/stream')">⏸️ Pausar</button>
+                        <button class="btn btn-delete" onclick="deletarRadio(7)">🗑️</button>
+                    </div>
+                </div>
+            </div>
+
+        
+    </div>
+
+    <audio id="audioPlayer" src="https://cast2.midiazdx.com.br:7076/stream"></audio>
+
+    <script>
+        const emojis = ['🎙️', '📻', '🎵', '🎶', '🎼', '♪', '♫', '🔊', '🎧', '🎸', '🎹', '🎤', '🎺', '🎷', '🥁'];
+
+        let radioAtual = null;
+
+        // Carregar rádios do localStorage
+        function carregarRadios() {
+            const radios = JSON.parse(localStorage.getItem('radios')) || [];
+            renderizarRadios(radios);
+        }
+
+        // Renderizar as rádios
+        function renderizarRadios(radios) {
+            const grid = document.getElementById('radiosGrid');
+
+            if (radios.length === 0) {
+                grid.innerHTML = '<div class="empty-message">Nenhuma rádio adicionada ainda. Adicione uma abaixo!</div>';
+                return;
+            }
+
+            grid.innerHTML = radios.map((radio, index) => `
+                <div class="radio-card">
+                    ${radio.icon.startsWith('http') ?
+                        `<img src="${radio.icon}" alt="${radio.nome}">` :
+                        `<div class="radio-icon">${radio.icon}</div>`
+                    }
+                    <div class="radio-name">${radio.nome}</div>
+                    <div class="radio-url">${radio.url}</div>
+                    <div class="button-group">
+                        <button class="btn btn-play" id="btn-${index}" onclick="toggleRadio(${index}, '${radio.nome}', '${radio.url}')">
+                            ▶️ Ouvir
+                        </button>
+                        <button class="btn btn-delete" onclick="deletarRadio(${index})">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle reprodução de rádio
+        function toggleRadio(index, nome, url) {
+            const player = document.getElementById('audioPlayer');
+            const btn = document.getElementById(`btn-${index}`);
+            const nowPlaying = document.getElementById('nowPlaying');
+            const playingName = document.getElementById('playingName');
+
+            if (radioAtual === index && !player.paused) {
+                player.pause();
+                btn.classList.remove('playing');
+                btn.textContent = '▶️ Ouvir';
+                radioAtual = null;
+                nowPlaying.style.display = 'none';
+            } else {
+                // Pausar a rádio anterior
+                document.querySelectorAll('.btn-play').forEach(b => {
+                    b.classList.remove('playing');
+                    b.textContent = '▶️ Ouvir';
+                });
+
+                player.src = url;
+                player.play().catch(error => {
+                    alert('Erro ao conectar com a rádio. Verifique a URL: ' + url);
+                    console.error(error);
+                });
+
+                btn.classList.add('playing');
+                btn.textContent = '⏸️ Pausar';
+                radioAtual = index;
+                playingName.textContent = nome;
+                nowPlaying.style.display = 'block';
+            }
+        }
+
+        // Adicionar nova rádio
+        function adicionarRadio() {
+            const nome = document.getElementById('radioName').value.trim();
+            const url = document.getElementById('radioUrl').value.trim();
+            let icon = document.getElementById('customIcon').value.trim();
+
+            if (!nome || !url) {
+                alert('Preencha o nome e a URL da rádio!');
+                return;
+            }
+
+            if (!icon) {
+                icon = '🎙️';
+            }
+
+            const radios = JSON.parse(localStorage.getItem('radios')) || [];
+            radios.push({ nome, url, icon });
+            localStorage.setItem('radios', JSON.stringify(radios));
+
+            // Limpar formulário
+            document.getElementById('radioName').value = '';
+            document.getElementById('radioUrl').value = '';
+            document.getElementById('customIcon').value = '';
+
+            carregarRadios();
+        }
+
+        // Deletar rádio
+        function deletarRadio(index) {
+            if (confirm('Tem certeza que deseja deletar esta rádio?')) {
+                const radios = JSON.parse(localStorage.getItem('radios')) || [];
+                radios.splice(index, 1);
+                localStorage.setItem('radios', JSON.stringify(radios));
+                carregarRadios();
+            }
+        }
+
+        // Renderizar seletor de emojis
+        function renderizarEmojiPreview() {
+            const preview = document.getElementById('iconPreview');
+            preview.innerHTML = emojis.map(emoji =>
+                `<button type="button" class="icon-btn" onclick="selecionarIcon('${emoji}')">${emoji}</button>`
+            ).join('');
+        }
+
+        // Selecionar ícone
+        function selecionarIcon(icon) {
+            document.getElementById('customIcon').value = icon;
+            document.querySelectorAll('.icon-btn').forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        // Enter key para adicionar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarEmojiPreview();
+            carregarRadios();
+
+            document.getElementById('radioUrl').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') adicionarRadio();
+            });
+        });
+    </script>
+
+
+
+
+
+
+</body></html>
